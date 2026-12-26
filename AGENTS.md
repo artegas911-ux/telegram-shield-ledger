@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack file routes with shared AdminShell for the moderation workspace; keep search, filters and pagination in URL state so views remain shareable.
+- Keep frontend demo persistence in src/lib/blacklist.ts; Telegram identifiers are strings to preserve bigint precision until secure storage is connected.
+- The initial app is a clearly labeled frontend demo, with no authentication or Telegram side effects; production access must be verified on the server.
